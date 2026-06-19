@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Uber-inspired dark palette: graphite surfaces, green accent */
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 142 70% 42%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 52%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 0 0% 18%;
+    --input: 0 0% 14%;
+    --ring: 142 70% 42%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'General Sans', system-ui, sans-serif;
+    min-height: 100dvh;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; line-height: 1.2; }
+}
+
+/* Brand tokens */
+:root {
+  --brand: #06c167;
+  --brand-dim: #04a354;
+  --brand-faint: rgba(6,193,103,0.10);
+  --warn: #f5a623;
+  --danger: #e53e3e;
+  --surf-0: #121212;
+  --surf-1: #1a1a1a;
+  --surf-2: #222222;
+  --surf-3: #2a2a2a;
+  --bdr: #303030;
+  --txt: #f0f0f0;
+  --txt-muted: #888888;
+  --txt-faint: #555555;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--bdr); border-radius:3px; }
+
+/* Trip grid cells */
+.trip-cell {
+  width: 13px; height: 13px; border-radius: 2px;
+  transition: transform 0.1s ease;
+}
+.trip-cell:hover { transform: scale(1.25); }
+.trip-cell--cancelled  { background: var(--danger); }
+.trip-cell--completed  { background: var(--brand); }
+.trip-cell--empty      { background: var(--bdr); }
+
+/* Progress ring */
+.ring-track { stroke: var(--bdr); }
+.ring-fill  { stroke: var(--brand); stroke-linecap: round; transition: stroke-dashoffset 0.55s cubic-bezier(0.34,1.56,0.64,1); }
+.ring-fill--warn   { stroke: var(--warn); }
+.ring-fill--danger { stroke: var(--danger); }
+
+/* Metric card border-glow */
+.glow-green { box-shadow: inset 0 0 0 1px rgba(6,193,103,0.3); }
+.glow-warn  { box-shadow: inset 0 0 0 1px rgba(245,166,35,0.3); }
